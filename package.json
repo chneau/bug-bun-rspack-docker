@@ -6,20 +6,20 @@
 		"upgrade": "bun update --latest",
 		"build": "rsbuild build",
 		"dockerize": "docker build --pull --tag=client .",
-		"check": "deno fmt --use-tabs --quiet; oxlint --fix-dangerously --quiet; biome check --write --unsafe .",
-		"lint": "tsc",
+		"check": "deno fmt --use-tabs --quiet; oxlint --fix-dangerously --quiet; timeout 3s biome check --write --unsafe .",
+		"lint": "tsc --noEmit",
 		"all": "bun run upgrade; bun run check; bun run lint"
 	},
 	"dependencies": {
-		"antd": "^5.22.3",
-		"react": "^18.3.1",
-		"react-dom": "^18.3.1"
+		"antd": "^6.7.5",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"@rsbuild/core": "1.1.8",
-		"@rsbuild/plugin-react": "^1.0.7",
-		"@types/react": "^18.3.12",
-		"@types/react-dom": "^18.3.1",
-		"typescript": "^5.7.2"
+		"@rsbuild/core": "2.3.10",
+		"@rsbuild/plugin-react": "^2.1.1",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"typescript": "^7.1.2"
 	}
 }
